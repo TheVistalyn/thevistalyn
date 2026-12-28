@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Vistalyn | A World Waiting to Be Discovered</title>
+<meta name="description" content="Discover the world through The Vistalyn. Explore destinations, stories and inspiration for your next journey.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #F8F6F0;
+  --paper: #FFFDF8;
+  --forest: #263D32;
+  --sage: #A6AD96;
+  --gold: #B69A69;
+  --terracotta: #B87961;
+  --ink: #37372F;
+  --muted: #817E72;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background: var(--paper);
+  border-bottom: 1px solid #EAE6DC;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: var(--forest);
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.nav-links a:hover {
+  color: var(--terracotta);
+}
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+  background:
+    linear-gradient(90deg, rgba(24,39,31,.78), rgba(24,39,31,.12)),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90') center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(55px, 8vw, 100px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+.hero h1 em {
+  font-weight: 400;
+  color: #E4D5B8;
+}
+
+.hero p {
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 440px;
+  color: #F0EEE8;
+  margin-bottom: 35px;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 17px 27px;
+  background: var(--gold);
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.primary-button:hover {
+  background: var(--terracotta);
+}
+
+.intro {
+  max-width: 750px;
+  margin: 100px auto;
+  padding: 0 25px;
+  text-align: center;
+}
+
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 49px);
+  font-weight: 400;
+  color: var(--forest);
+  margin-bottom: 22px;
+}
+
+.intro p {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.explore {
+  padding: 80px 8%;
+  background: var(--paper);
+  text-align: center;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 16px;
+}
+
+.explore h2,
+.journal h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 52px);
+  color: var(--forest);
+  margin-bottom: 15px;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 45px;
+}
+
+.map-preview {
+  max-width: 1000px;
+  margin: auto;
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  background: #E9E8DC;
+  border: 1px solid #DCDCCF;
+}
+
+.map-preview .globe {
+  font-size: 75px;
+}
+
+.map-preview h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--forest);
+}
+
+.map-preview p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.map-preview a {
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--terracotta);
+  text-transform: uppercase;
+}
+
+.journal {
+  padding: 100px 8%;
+  text-align: center;
+}
+
+.journal-note {
+  max-width: 600px;
+  margin: auto;
+  padding: 45px;
+  border-top: 1px solid #DDD7CA;
+  border-bottom: 1px solid #DDD7CA;
+}
+
+.journal-note p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+footer {
+  background: var(--forest);
+  color: #F8F6F0;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+footer .logo {
+  color: white;
+  margin-bottom: 15px;
+}
+
+footer p {
+  font-size: 11px;
+  color: #C7C9BB;
+  line-height: 2;
+}
+
+@media(max-width: 700px) {
+  nav {
+    height: auto;
+    min-height: 75px;
+    padding: 20px;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .nav-links {
+    gap: 17px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding: 60px 25px;
+  }
+
+  .intro {
+    margin: 75px auto;
+  }
+
+  .explore,
+  .journal {
+    padding: 70px 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#">The Vistalyn.</a>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#journal">Journal</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">A world waiting to be discovered</div>
+    <h1>Find your<br>next <em>somewhere.</em></h1>
+    <p>
+      A little inspiration for the places you've always dreamed
+      of visiting, and the ones you haven't discovered yet.
+    </p>
+    <a href="#explore" class="primary-button">Begin exploring &nbsp; →</a>
+  </div>
+</header>
+
+<section class="intro" id="about">
+  <div class="section-label">Welcome to The Vistalyn</div>
+  <h2>More than a destination. A feeling.</h2>
+  <p>
+    We believe the world is best discovered one story at a time.
+    From remarkable cities and hidden coastlines to unforgettable
+    cultures and quiet corners, this is your invitation to explore.
+  </p>
+</section>
+
+<section class="explore" id="explore">
+  <div class="section-label">Your world, waiting</div>
+  <h2>Where shall we take you?</h2>
+  <p class="section-description">
+    A world of possibilities, with somewhere new around every corner.
+  </p>
+
+  <div class="map-preview">
+    <div class="globe">🌍</div>
+    <h3>The World Is Yours to Explore.</h3>
+    <p>Our interactive world atlas is coming soon.</p>
+    <a href="#journal">Discover what's ahead →</a>
+  </div>
+</section>
+
+<section class="journal" id="journal">
+  <div class="section-label">Stories worth travelling for</div>
+  <h2>The Journal</h2>
+  <div class="journal-note">
+    <p>
+      Destination guides, thoughtful discoveries, travel inspiration
+      and stories from around the world. Our first collection
+      is just beginning.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">The Vistalyn.</div>
+  <p>A world of places, stories and discoveries.</p>
+  <p>© 2026 The Vistalyn. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
