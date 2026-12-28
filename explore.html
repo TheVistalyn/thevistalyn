@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore the World | The Vistalyn</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+:root {
+  --cream: #f8f6ef;
+  --paper: #fffefa;
+  --olive: #737c61;
+  --dark: #33372c;
+  --gold: #b69b70;
+  --muted: #858477;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'Lato', sans-serif;
+}
+
+header {
+  padding: 24px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e8e3d8;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  letter-spacing: 2px;
+  color: var(--dark);
+  text-decoration: none;
+}
+
+nav a {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-left: 25px;
+  text-transform: uppercase;
+}
+
+.intro {
+  text-align: center;
+  padding: 75px 20px 35px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 400;
+  margin: 15px 0 8px;
+}
+
+.intro p {
+  color: var(--muted);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+}
+
+.search-wrap {
+  max-width: 540px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+#countrySearch {
+  width: 100%;
+  padding: 17px 22px;
+  border: 1px solid #ded9cd;
+  background: var(--paper);
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+
+#countrySearch:focus {
+  border-color: var(--olive);
+}
+
+.map-section {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px 30px 65px;
+}
+
+.map-label {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--olive);
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+#map {
+  width: 100%;
+  height: 570px;
+  background: #e9eee9;
+  border: 1px solid #e3ded3;
+}
+
+.destination-panel {
+  background: var(--paper);
+  padding: 28px;
+  margin-top: 20px;
+  text-align: center;
+  border: 1px solid #e8e3d8;
+}
+
+.destination-panel h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.destination-panel p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+#exploreLink {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--olive);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+footer {
+  padding: 35px;
+  text-align: center;
+  border-top: 1px solid #e8e3d8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.leaflet-container {
+  font-family: 'Lato', sans-serif;
+}
+
+@media(max-width: 650px) {
+  header { padding: 18px 20px; }
+  nav a { margin-left: 12px; font-size: 9px; }
+  #map { height: 430px; }
+  .map-section { padding: 15px 12px 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">THE VISTALYN</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore</a>
+  </nav>
+</header>
+
+<section class="intro">
+  <div class="eyebrow">The Vistalyn Atlas</div>
+  <h1>The World, At Your Fingertips.</h1>
+  <p>One world. Countless places waiting to be discovered.</p>
+</section>
+
+<div class="search-wrap">
+  <input
+    id="countrySearch"
+    type="text"
+    placeholder="Search for a country...">
+</div>
+
+<section class="map-section">
+  <div class="map-label">Choose a destination to begin exploring</div>
+
+  <div id="map"></div>
+
+  <div class="destination-panel">
+    <h2 id="destinationName">Where shall we go?</h2>
+    <p id="destinationDescription">
+      Select a country on the map or search for somewhere you'd love to visit.
+    </p>
+    <a id="exploreLink" href="#" style="display:none">
+      Discover destination →
+    </a>
+  </div>
+</section>
+
+<footer>
+  Somewhere, there's a place waiting for you.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-geojson-vt@0.2.1/leaflet-geojson-vt.js"></script>
+
+<script>
+const map = L.map('map', {
+  minZoom: 2,
+  maxZoom: 7,
+  scrollWheelZoom: false
+}).setView([25, 10], 2);
+
+L.tileLayer(
+  'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
+  {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    maxZoom: 19
+  }
+).addTo(map);
+
+let countriesLayer;
+
+const name = document.getElementById('destinationName');
+const description = document.getElementById('destinationDescription');
+const link = document.getElementById('exploreLink');
+
+function selectCountry(feature, layer) {
+  const country = feature.properties.name;
+
+  layer.on('click', function() {
+    map.fitBounds(layer.getBounds(), {
+      padding: [40, 40],
+      maxZoom: 5
+    });
+
+    name.textContent = country;
+    description.textContent =
+      'A new destination to discover. Explore the stories, places and inspiration waiting in ' + country + '.';
+
+    link.style.display = 'inline-block';
+
+    if (country.toLowerCase() === 'italy') {
+      link.href = 'italy.html';
+    } else {
+      link.href = 'index.html';
+      link.textContent = 'More destinations coming soon';
+    }
+  });
+}
+
+fetch('https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson')
+.then(response => response.json())
+.then(data => {
+  countriesLayer = L.geoJSON(data, {
+    style: {
+      color: '#a8a58f',
+      weight: 0.8,
+      fillColor: '#dce1d3',
+      fillOpacity: 0.85
+    },
+    onEachFeature: function(feature, layer) {
+      selectCountry(feature, layer);
+
+      layer.on('mouseover', function() {
+        layer.setStyle({
+          fillColor: '#b9c5a8',
+          fillOpacity: 1,
+          weight: 1.5
+        });
+      });
+
+      layer.on('mouseout', function() {
+        countriesLayer.resetStyle(layer);
+      });
+    }
+  }).addTo(map);
+})
+.catch(() => {
+  description.textContent =
+    'The map could not load. Please check your internet connection and refresh.';
+});
+
+document.getElementById('countrySearch')
+.addEventListener('keydown', function(event) {
+  if (event.key !== 'Enter') return;
+
+  const query = this.value.trim().toLowerCase();
+  if (!countriesLayer || !query) return;
+
+  let found = false;
+
+  countriesLayer.eachLayer(function(layer) {
+    const country = layer.feature.properties.name;
+
+    if (country && country.toLowerCase() === query) {
+      map.fitBounds(layer.getBounds(), {
+        padding: [40, 40],
+        maxZoom: 5
+      });
+
+      layer.fire('click');
+      found = true;
+    }
+  });
+
+  if (!found) {
+    name.textContent = 'Destination not found';
+    description.textContent =
+      'Try the official English country name and search again.';
+    link.style.display = 'none';
+  }
+});
+</script>
+
+</body>
+</html>
