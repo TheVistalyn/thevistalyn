@@ -272,15 +272,16 @@ const map = L.map('map', {
   minZoom: 2,
   maxZoom: 7,
   scrollWheelZoom: false,
-  worldCopyJump: false
+  worldCopyJump: true,
+  maxBoundsViscosity: 0
 }).setView([25, 10], 2);
-
+  
 L.tileLayer(
   'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
   {
     attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 19,
-    noWrap: true
+    noWrap: false
   }
 ).addTo(map);
 
@@ -347,18 +348,14 @@ function selectCountry(layer) {
     fillOpacity: 1
   });
 
-  const bounds = layer.getBounds();
+ const bounds = layer.getBounds();
 
-  // Fit the country inside the visible map.
-  const zoom = Math.min(
-    6,
-    map.getBoundsZoom(bounds, false, L.point(70, 70))
-  );
-
-  map.flyTo(bounds.getCenter(), zoom, {
-    animate: true,
-    duration: 1.4
-  });
+map.flyToBounds(bounds, {
+  padding: [65, 65],
+  maxZoom: 5,
+  animate: true,
+  duration: 1.5
+});
 
   name.textContent = country;
 
