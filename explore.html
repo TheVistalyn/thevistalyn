@@ -20,6 +20,8 @@
   --dark: #33372c;
   --gold: #b69b70;
   --muted: #858477;
+  --forest: #52634b;
+--terracotta: #b98261;
 }
 
 * { box-sizing: border-box; }
@@ -39,22 +41,58 @@ header {
   border-bottom: 1px solid #e8e3d8;
 }
 
+nav {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background: var(--paper);
+  border-bottom: 1px solid #EAE6DC;
+}
+
 .logo {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  letter-spacing: 2px;
-  color: var(--dark);
+  font-size: 27px;
+  color: var(--forest);
+  letter-spacing: 1px;
   text-decoration: none;
 }
 
-nav a {
-  color: var(--dark);
-  text-decoration: none;
+.nav-links {
+  display: flex;
+  gap: 35px;
   font-size: 11px;
-  letter-spacing: 2px;
-  margin-left: 25px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
 }
+
+.nav-links a {
+  color: var(--forest);
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--terracotta);
+}
+
+@media(max-width: 650px) {
+  nav {
+    padding: 0 5%;
+    height: 75px;
+  }
+
+  .nav-links {
+    gap: 13px;
+    font-size: 9px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+}
+
 
 .intro {
   text-align: center;
@@ -178,13 +216,18 @@ footer {
 
 <body>
 
-<header>
-  <a class="logo" href="index.html">THE VISTALYN</a>
-  <nav>
+
+<nav>
+  <a class="logo" href="index.html">The Vistalyn.</a>
+
+  <div class="nav-links">
     <a href="index.html">Home</a>
     <a href="explore.html">Explore</a>
-  </nav>
-</header>
+    <a href="index.html#journal">Journal</a>
+    <a href="index.html#about">About</a>
+  </div>
+</nav>
+
 
 <section class="intro">
   <div class="eyebrow">The Vistalyn Atlas</div>
