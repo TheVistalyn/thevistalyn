@@ -267,116 +267,236 @@ footer {
 <script src="https://unpkg.com/leaflet-geojson-vt@0.2.1/leaflet-geojson-vt.js"></script>
 
 <script>
+
 const map = L.map('map', {
   minZoom: 2,
   maxZoom: 7,
-  scrollWheelZoom: false
+  scrollWheelZoom: false,
+  worldCopyJump: false
 }).setView([25, 10], 2);
 
 L.tileLayer(
   'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
   {
     attribution: '&copy; OpenStreetMap contributors',
-    maxZoom: 19
+    maxZoom: 19,
+    noWrap: true
   }
 ).addTo(map);
 
 let countriesLayer;
+let selectedLayer = null;
 
 const name = document.getElementById('destinationName');
 const description = document.getElementById('destinationDescription');
 const link = document.getElementById('exploreLink');
 
-function selectCountry(feature, layer) {
-  const country = feature.properties.name;
+const continentViews = {
+  europe: {
+    center: [54, 15],
+    zoom: 4
+  },
+  asia: {
+    center: [35, 95],
+    zoom: 3
+  },
+  africa: {
+    center: [2, 20],
+    zoom: 3
+  },
+  northamerica: {
+    center: [45, -105],
+    zoom: 3
+  },
+  southamerica: {
+    center: [-15, -60],
+    zoom: 3
+  },
+  oceania: {
+    center: [-25, 135],
+    zoom: 3
+  }
+};
 
-  layer.on('click', function() {
-  map.fitBounds(layer.getBounds(), {
-  padding: [60, 60],
-  maxZoom: 5,
-  animate: true,
-  duration: 1
-});
-
-    name.textContent = country;
-    description.textContent =
-      'A new destination to discover. Explore the stories, places and inspiration waiting in ' + country + '.';
-
-    link.style.display = 'inline-block';
-
-    if (country.toLowerCase() === 'italy') {
-      link.href = 'italy.html';
-    } else {
-      link.href = 'index.html';
-      link.textContent = 'More destinations coming soon';
-    }
+function moveTo(center, zoom) {
+  map.flyTo(center, zoom, {
+    animate: true,
+    duration: 1.4,
+    easeLinearity: 0.25
   });
 }
 
-fetch('https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson')
-.then(response => response.json())
+function resetDestination() {
+  if (selectedLayer && countriesLayer) {
+    countriesLayer.resetStyle(selectedLayer);
+  }
+
+  selectedLayer = null;
+}
+
+function selectCountry(layer) {
+  const country = layer.feature.properties.name;
+
+  resetDestination();
+  selectedLayer = layer;
+
+  layer.setStyle({
+    color: '#9b7955',
+    weight: 2,
+    fillColor: '#c4a879',
+    fillOpacity: 1
+  });
+
+  const bounds = layer.getBounds();
+
+  // Fit the country inside the visible map.
+  const zoom = Math.min(
+    6,
+    map.getBoundsZoom(bounds, false, L.point(70, 70))
+  );
+
+  map.flyTo(bounds.getCenter(), zoom, {
+    animate: true,
+    duration: 1.4
+  });
+
+  name.textContent = country;
+
+  description.textContent =
+    'A new destination to discover. Explore the stories, places and inspiration waiting in ' +
+    country + '.';
+
+  link.style.display = 'inline-block';
+  link.textContent = 'Discover destination →';
+
+  if (country.toLowerCase() === 'italy') {
+    link.href = 'italy.html';
+  } else {
+    link.href = 'index.html';
+    link.textContent = 'More destinations coming soon';
+  }
+}
+
+function showWorld() {
+  resetDestination();
+
+  moveTo([25, 10], 2);
+
+  name.textContent = 'The World';
+  description.textContent =
+    'One world. Countless places waiting to be discovered.';
+
+  link.style.display = 'none';
+}
+
+function showContinent(continent) {
+  const view = continentViews[continent];
+
+  if (!view) return;
+
+  resetDestination();
+
+  moveTo(view.center, view.zoom);
+
+  name.textContent =
+    continent.charAt(0).toUpperCase() + continent.slice(1);
+
+  description.textContent =
+    'Explore the countries, landscapes and stories of ' +
+    continent + '.';
+
+  link.style.display = 'none';
+}
+
+fetch(
+  'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson'
+)
+.then(response => {
+  if (!response.ok) {
+    throw new Error('Country data unavailable');
+  }
+
+  return response.json();
+})
 .then(data => {
+
   countriesLayer = L.geoJSON(data, {
+
     style: {
       color: '#a8a58f',
       weight: 0.8,
       fillColor: '#dce1d3',
       fillOpacity: 0.85
     },
+
     onEachFeature: function(feature, layer) {
-      selectCountry(feature, layer);
+
+      layer.on('click', function() {
+        selectCountry(layer);
+      });
 
       layer.on('mouseover', function() {
-        layer.setStyle({
-          fillColor: '#b9c5a8',
-          fillOpacity: 1,
-          weight: 1.5
-        });
+        if (layer !== selectedLayer) {
+          layer.setStyle({
+            fillColor: '#b9c5a8',
+            fillOpacity: 1,
+            weight: 1.5
+          });
+        }
       });
 
       layer.on('mouseout', function() {
-        countriesLayer.resetStyle(layer);
+        if (layer !== selectedLayer) {
+          countriesLayer.resetStyle(layer);
+        }
       });
+
     }
+
   }).addTo(map);
+
 })
-.catch(() => {
+.catch(error => {
+  console.error(error);
+
   description.textContent =
-    'The map could not load. Please check your internet connection and refresh.';
+    'The country map could not load. Please refresh and try again.';
 });
 
 document.getElementById('countrySearch')
 .addEventListener('keydown', function(event) {
+
   if (event.key !== 'Enter') return;
 
   const query = this.value.trim().toLowerCase();
+
   if (!countriesLayer || !query) return;
 
   let found = false;
 
   countriesLayer.eachLayer(function(layer) {
+
     const country = layer.feature.properties.name;
 
     if (country && country.toLowerCase() === query) {
-    map.fitBounds(layer.getBounds(), {
-  padding: [60, 60],
-  maxZoom: 5,
-  animate: true,
-  duration: 1
-});
-
-      layer.fire('click');
+      selectCountry(layer);
       found = true;
     }
+
   });
 
   if (!found) {
     name.textContent = 'Destination not found';
+
     description.textContent =
       'Try the official English country name and search again.';
+
     link.style.display = 'none';
   }
+
 });
+
+
 </script>
 
 </body>
