@@ -291,10 +291,12 @@ function selectCountry(feature, layer) {
   const country = feature.properties.name;
 
   layer.on('click', function() {
-    map.fitBounds(layer.getBounds(), {
-      padding: [40, 40],
-      maxZoom: 5
-    });
+  map.fitBounds(layer.getBounds(), {
+  padding: [60, 60],
+  maxZoom: 5,
+  animate: true,
+  duration: 1
+});
 
     name.textContent = country;
     description.textContent =
@@ -356,10 +358,12 @@ document.getElementById('countrySearch')
     const country = layer.feature.properties.name;
 
     if (country && country.toLowerCase() === query) {
-      map.fitBounds(layer.getBounds(), {
-        padding: [40, 40],
-        maxZoom: 5
-      });
+    map.fitBounds(layer.getBounds(), {
+  padding: [60, 60],
+  maxZoom: 5,
+  animate: true,
+  duration: 1
+});
 
       layer.fire('click');
       found = true;
